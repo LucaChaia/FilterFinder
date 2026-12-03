@@ -21,7 +21,9 @@
 		"data:generate": "tsx scripts/import-sponsor-csv.ts",
 		"data:seed": "wrangler d1 execute filter-finder-db --local --file=data/generated/seed.sql",
 		"data:import": "npm run data:generate && npm run data:seed",
-		"test:import": "tsx --test scripts/import/*.test.ts"
+		"test:import": "tsx --test scripts/import/*.test.ts",
+		"test:search": "tsx --test src/lib/server/search/*.test.ts",
+		"test": "npm run test:import && npm run test:search"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-cloudflare": "^8.0.0",
