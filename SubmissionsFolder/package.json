@@ -17,7 +17,11 @@
 		"cf:migrate": "wrangler d1 migrations apply filter-finder-db --local",
 		"cf:migrate:remote": "wrangler d1 migrations apply filter-finder-db --remote",
 		"cf:deploy": "npm run build && wrangler deploy",
-		"cf:typegen": "wrangler types"
+		"cf:typegen": "wrangler types",
+		"data:generate": "tsx scripts/import-sponsor-csv.ts",
+		"data:seed": "wrangler d1 execute filter-finder-db --local --file=data/generated/seed.sql",
+		"data:import": "npm run data:generate && npm run data:seed",
+		"test:import": "tsx --test scripts/import/*.test.ts"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-cloudflare": "^8.0.0",
@@ -26,12 +30,14 @@
 		"@tailwindcss/vite": "^4.3.0",
 		"@types/better-sqlite3": "^9.6.0",
 		"@types/node": "^22",
+		"csv-parse": "^7.0.3",
 		"daisyui": "^5.7.47",
 		"drizzle-kit": "^0.31.10",
 		"drizzle-orm": "^0.45.2",
 		"svelte": "^5.57.1",
 		"svelte-check": "^4.6.0",
 		"tailwindcss": "^4.3.0",
+		"tsx": "^4.23.15",
 		"typescript": "^6.0.3",
 		"vite": "^8.3.0",
 		"wrangler": "^4.97.0"
